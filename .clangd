@@ -1,0 +1,20 @@
+# Windows clangd 仅做跳转；WSL 负责编译。
+# 无 compile_commands 时，相对 -I 会以源文件目录为基准，必须用绝对路径。
+CompileFlags:
+  Add:
+    - -ferror-limit=0
+    - -Id:/git/my/lctproject/lct
+    - -Id:/usr/include
+    - -Id:/usr/include/x86_64-linux-gnu
+    - -D_GNU_SOURCE
+    - -DPOSIX
+    - -DDEBUG=1
+    - -D_X64
+    - -DX64
+
+Diagnostics:
+  Suppress: '*'
+  MissingIncludes: None
+  UnusedIncludes: None
+  ClangTidy:
+    Remove: '*'
